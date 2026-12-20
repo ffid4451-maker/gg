@@ -41,7 +41,7 @@ from telegram.request import HTTPXRequest
 # ✅ CONFIG
 # ============================================
 
-TOKEN = os.getenv("TOKEN", "").strip()
+TOKEN = os.getenv("TOKEN", "9050207744:AAHcU1IgaSV3rx_9Azh02GzV9e0tEIrcVZo").strip()
 ADMIN_ID = int(os.getenv("ADMIN_ID", "8221931283"))
 
 GMAIL_USER = os.getenv("GMAIL_USER", "").strip()
