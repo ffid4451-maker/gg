@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timedelta
 import requests
 import qrcode
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 try:
     from dotenv import load_dotenv
     load_dotenv()
@@ -3692,21 +3692,29 @@ def start_health_server():
     if not port_str:
         return
     port = int(port_str)
+    body = b"OK - Bot is running"
 
     class HealthHandler(BaseHTTPRequestHandler):
         def do_GET(self):
             self.send_response(200)
-            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(b"OK - Bot is running")
+            self.wfile.write(body)
+
+        def do_HEAD(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
 
         def log_message(self, format, *args):
             return
 
-    server = HTTPServer(("0.0.0.0", port), HealthHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), HealthHandler)
     t = threading.Thread(target=server.serve_forever, daemon=True)
     t.start()
-    print(f" Health server listening on port {port}")
+    print(f" Health server listening on port {port} (GET + HEAD)")
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
