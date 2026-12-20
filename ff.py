@@ -42,11 +42,11 @@ from telegram.request import HTTPXRequest
 # ============================================
 
 TOKEN = os.getenv("TOKEN", "").strip()
-ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
+ADMIN_ID = int(os.getenv("ADMIN_ID", "8221931283"))
 
 GMAIL_USER = os.getenv("GMAIL_USER", "").strip()
 APP_PASSWORD = os.getenv("APP_PASSWORD", "").strip()
-RECEIVER_UPI = os.getenv("RECEIVER_UPI", "").strip()
+RECEIVER_UPI = os.getenv("RECEIVER_UPI", "vikrambhaiyaaa@fam").strip()
 MIN_AMOUNT = float(os.getenv("MIN_AMOUNT", "1"))
 if MIN_AMOUNT.is_integer():
     MIN_AMOUNT = int(MIN_AMOUNT)
